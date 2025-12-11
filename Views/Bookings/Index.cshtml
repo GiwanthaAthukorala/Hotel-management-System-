@@ -1,0 +1,61 @@
+@model IEnumerable<HotelManagementSystem.Models.Booking>
+
+@{
+     ViewData["Title"] = "Bookings Management";
+}
+
+<h1>Bookings Management</h1>
+
+<p>
+     <a asp-action="Create" class="btn btn-primary">Create New Booking</a>
+</p>
+
+<table class="table table-striped">
+     <thead>
+          <tr>
+               <th>Booking ID</th>
+               <th>Guest</th>
+               <th>Room</th>
+               <th>Check-In</th>
+               <th>Check-Out</th>
+               <th>Total Amount</th>
+               <th>Status</th>
+               <th>Actions</th>
+          </tr>
+     </thead>
+     <tbody>
+          @foreach (var item in Model)
+          {
+               <tr>
+                    <td>@Html.DisplayFor(modelItem => item.BookingId)</td>
+                    <td>@item.Guest?.FirstName @item.Guest?.LastName</td>
+                    <td>@item.Room?.RoomNumber (@item.Room?.RoomType)</td>
+                    <td>@item.CheckInDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.CheckOutDate.ToString("yyyy-MM-dd")</td>
+                    <td>$@Html.DisplayFor(modelItem => item.TotalAmount)</td>
+                    <td>
+                         @if (item.Status == "Confirmed")
+                         {
+                              <span class="badge bg-success">@item.Status</span>
+                         }
+                         else if (item.Status == "Checked Out")
+                         {
+                              <span class="badge bg-secondary">@item.Status</span>
+                         }
+                         else
+                         {
+                              <span class="badge bg-warning">@item.Status</span>
+                         }
+                    </td>
+                    <td>
+                         <a asp-action="Details" asp-route-id="@item.BookingId" class="btn btn-sm btn-info">Details</a>
+                         @if (item.Status == "Confirmed")
+                         {
+                              <a asp-action="Checkout" asp-route-id="@item.BookingId" class="btn btn-sm btn-success">Checkout</a>
+                         }
+                         <a asp-action="Delete" asp-route-id="@item.BookingId" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+               </tr>
+          }
+     </tbody>
+</table>

@@ -1,0 +1,487 @@
+﻿@{
+    ViewData["Title"] = "Hotel Management Dashboard";
+}
+
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+        margin-bottom: 60px;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dashboard-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-size: cover;
+        opacity: 0.3;
+    }
+
+    .dashboard-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .dashboard-subtitle {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .stats-container {
+        margin-top: -40px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-icon.rooms {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .stat-icon.guests {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+    }
+
+    .stat-icon.bookings {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .stat-label {
+        color: #6c757d;
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .feature-cards {
+        margin-top: 60px;
+    }
+
+    .feature-card {
+        height: 100%;
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        background: white;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-header-custom {
+        padding: 40px 30px;
+        text-align: center;
+        border: none;
+    }
+
+    .card-header-custom.rooms {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .card-header-custom.guests {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .card-header-custom.bookings {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .feature-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        color: white;
+    }
+
+    .feature-title {
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .feature-content {
+        padding: 40px 30px;
+    }
+
+    .feature-description {
+        color: #6c757d;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    .feature-stats {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    .feature-stat {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .feature-stat:last-child {
+        border-bottom: none;
+    }
+
+    .quick-actions {
+        margin-top: 80px;
+        padding: 60px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 20px;
+        text-align: center;
+    }
+
+    .quick-action-btn {
+        min-width: 200px;
+        padding: 15px 30px;
+        margin: 0 10px 20px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .quick-action-btn i {
+        margin-right: 10px;
+    }
+
+    .recent-activity {
+        margin-top: 60px;
+    }
+
+    .activity-item {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        background: white;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .activity-item:hover {
+        transform: translateX(10px);
+    }
+
+    .activity-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 20px;
+        color: white;
+        font-size: 1.2rem;
+    }
+
+    .activity-icon.checkin {
+        background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+    }
+
+    .activity-icon.checkout {
+        background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+    }
+
+    .activity-icon.booking {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    @@media (max-width: 768px) {
+        .dashboard-title {
+            font-size: 2.5rem;
+        }
+
+        .quick-action-btn {
+            min-width: 100%;
+            margin: 0 0 15px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="dashboard-header text-center">
+        <div class="container position-relative">
+            <h1 class="dashboard-title">Skyline Vista Hotel Management</h1>
+            <p class="dashboard-subtitle">Elevating hospitality through seamless management and exceptional service</p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row stats-container g-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon rooms">
+                    <i class="fas fa-bed"></i>
+                </div>
+                <div class="stat-number" id="roomsCount">24</div>
+                <div class="stat-label">Total Rooms</div>
+                <div class="small text-muted mt-2">18 Available</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon guests">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number" id="guestsCount">156</div>
+                <div class="stat-label">Active Guests</div>
+                <div class="small text-muted mt-2">+12 Today</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon bookings">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-number" id="bookingsCount">42</div>
+                <div class="stat-label">Active Bookings</div>
+                <div class="small text-muted mt-2">Check-ins Today: 8</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="row feature-cards g-4">
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+                <div class="card-header-custom rooms">
+                    <div class="feature-icon">🛏️</div>
+                    <h3 class="feature-title">Room Management</h3>
+                    <div class="badge bg-light text-dark">Efficient Control</div>
+                </div>
+                <div class="feature-content">
+                    <p class="feature-description">
+                        Manage your hotel rooms with precision. Update availability, set dynamic pricing,
+                        and track room status in real-time across all categories.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="feature-stat">
+                            <span>Standard Rooms</span>
+                            <span class="fw-bold">12</span>
+                        </div>
+                        <div class="feature-stat">
+                            <span>Deluxe Suites</span>
+                            <span class="fw-bold">8</span>
+                        </div>
+                        <div class="feature-stat">
+                            <span>Executive Suites</span>
+                            <span class="fw-bold">4</span>
+                        </div>
+                    </div>
+                    <a asp-controller="Rooms" asp-action="Index" class="btn btn-primary mt-4 w-100">
+                        <i class="fas fa-bed me-2"></i>Manage Rooms
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+                <div class="card-header-custom guests">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Guest Management</h3>
+                    <div class="badge bg-light text-dark">Personalized Service</div>
+                </div>
+                <div class="feature-content">
+                    <p class="feature-description">
+                        Maintain comprehensive guest profiles, track preferences, and build lasting relationships
+                        with our advanced guest management system.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="feature-stat">
+                            <span>VIP Guests</span>
+                            <span class="fw-bold">24</span>
+                        </div>
+                        <div class="feature-stat">
+                            <span>Returning Guests</span>
+                            <span class="fw-bold">68</span>
+                        </div>
+                        <div class="feature-stat">
+                            <span>New Guests Today</span>
+                            <span class="fw-bold">12</span>
+                        </div>
+                    </div>
+                    <a asp-controller="Guests" asp-action="Index" class="btn btn-primary mt-4 w-100">
+                        <i class="fas fa-users me-2"></i>Manage Guests
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+                <div class="card-header-custom bookings">
+                    <div class="feature-icon">📅</div>
+                    <h3 class="feature-title">Booking Management</h3>
+                    <div class="badge bg-light text-dark">Seamless Process</div>
+                </div>
+                <div class="feature-content">
+                    <p class="feature-description">
+                        Streamline reservations, handle check-ins/outs, and manage booking lifecycle
+                        with our intuitive booking management system.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="feature-stat">
+                            <span>Confirmed</span>
+                            <span class="fw-bold text-success">32</span>
+                        </div>
+                        <div class="feature-stat">
+                            <span>Pending</span>
+                            <span class="fw-bold text-warning">6</span>
+                        </div>
+                        <div class="feature-stat">
+                            <span>Checked Out</span>
+                            <span class="fw-bold text-secondary">4</span>
+                        </div>
+                    </div>
+                    <a asp-controller="Bookings" asp-action="Index" class="btn btn-primary mt-4 w-100">
+                        <i class="fas fa-calendar-check me-2"></i>Manage Bookings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h2 class="mb-4 fw-bold">Quick Actions</h2>
+        <div class="row justify-content-center">
+            <div class="col-auto">
+                <a asp-controller="Bookings" asp-action="Create" class="btn btn-success quick-action-btn">
+                    <i class="fas fa-plus-circle"></i> New Booking
+                </a>
+            </div>
+            <div class="col-auto">
+                <a asp-controller="Guests" asp-action="Create" class="btn btn-primary quick-action-btn">
+                    <i class="fas fa-user-plus"></i> Add Guest
+                </a>
+            </div>
+            <div class="col-auto">
+                <a asp-controller="Rooms" asp-action="Create" class="btn btn-warning quick-action-btn">
+                    <i class="fas fa-bed"></i> Add Room
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="recent-activity">
+        <h3 class="mb-4 fw-bold">Recent Activity</h3>
+        <div class="activity-item">
+            <div class="activity-icon checkin">
+                <i class="fas fa-sign-in-alt"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h6 class="mb-1">New Check-in</h6>
+                <p class="mb-0 text-muted">John Doe checked into Room 301 (Deluxe Suite)</p>
+            </div>
+            <span class="text-muted">10 min ago</span>
+        </div>
+        <div class="activity-item">
+            <div class="activity-icon booking">
+                <i class="fas fa-calendar-plus"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h6 class="mb-1">New Booking</h6>
+                <p class="mb-0 text-muted">Room 405 booked for 3 nights from Dec 15-18</p>
+            </div>
+            <span class="text-muted">1 hour ago</span>
+        </div>
+        <div class="activity-item">
+            <div class="activity-icon checkout">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h6 class="mb-1">Checkout Completed</h6>
+                <p class="mb-0 text-muted">Room 208 checked out, total charge: Rs45000</p>
+            </div>
+            <span class="text-muted">2 hours ago</span>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Animate counter numbers
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = Math.round(target);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.round(current);
+                }
+            }, 20);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            animateCounter(document.getElementById('roomsCount'), 55);
+            animateCounter(document.getElementById('guestsCount'), 500);
+            animateCounter(document.getElementById('bookingsCount'), 45);
+        });
+    </script>
+}
